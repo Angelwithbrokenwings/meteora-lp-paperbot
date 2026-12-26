@@ -1,0 +1,18 @@
+[Unit]
+Description=Meteora DLMM Memecoin LP Paper Trading Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/meteora-lp-paperbot
+EnvironmentFile=/opt/meteora-lp-paperbot/.env
+ExecStart=/usr/bin/python3 -u /opt/meteora-lp-paperbot/bot.py --strategy ${STRATEGY} --capital-sol ${CAPITAL_SOL} --interval ${INTERVAL_SEC} --summary-every-min ${SUMMARY_EVERY_MIN}
+Restart=always
+RestartSec=15
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
